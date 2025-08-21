@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wish Letter</title>
+    <style>
+        .letter-top-left {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 18px;
+            color: #d4af37;
+            font-weight: bold;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+        }
+        .letter-body {
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+        .letter-bottom-right {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 16px;
+            color: #d4af37;
+            font-style: italic;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+        }
+
+        /* Fireworks */
+        #fireworksContainer {
+            position: fixed;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .firework {
+            position: absolute;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        /* Raining hearts */
+        #heartsContainer {
+            position: fixed;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 101;
+        }
+        .raining-heart {
+            position: absolute;
+            width: 20px;
+            height: 18px;
+            background: #ff6b9d;
+            top: 0;
+            left: 0;
+            opacity: 0.85;
+            transform: rotate(-15deg);
+            animation: heartFall 3s linear forwards;
+            border-radius: 10px 10px 0 0;
+        }
+        .raining-heart::before,
+        .raining-heart::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            background: #ff6b9d;
+            border-radius: 12px 12px 0 0;
+        }
+        .raining-heart::before {
+            left: 10px;
+            top: -2px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        .raining-heart::after {
+            left: -2px;
+            top: -2px;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        @keyframes heartFall {
+            0% { top: -30px; opacity: 0.9; }
+            80% { opacity: 0.85; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(to bottom, #0c1445 0%, #1e3c72 50%, #2a5298 100%);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
+
+        /* Twinkling stars background */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Angel container */
+        .angel-container {
+            position: absolute;
+            top: 50%;
+            left: -200px;
+            transform: translateY(-50%);
+            animation: flyToCenter 4s ease-in-out forwards;
+            z-index: 10;
+        }
+
+        /* Individual angels */
+        .angel {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            animation: float 2s ease-in-out infinite alternate;
+        }
+
+        .angel1 {
+            top: -40px;
+            left: -60px;
+        }
+
+        .angel2 {
+            top: -40px;
+            right: -60px;
+        }
+
+        .angel-body {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: #fff;
+            border-radius: 15px 15px 5px 5px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .angel-head {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffdbac;
+            border-radius: 50%;
+            left: 50%;
+            top: 25%;
+            transform: translateX(-50%);
+        }
+
+        .angel-wings {
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            left: 50%;
+            top: 45%;
+            transform: translateX(-50%);
+            animation: wingFlap 0.5s ease-in-out infinite alternate;
+        }
+
+        .angel-wings::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            left: -20px;
+            top: 0;
+        }
+
+        .angel-halo {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 2px solid gold;
+            border-radius: 50%;
+            left: 50%;
+            top: 15%;
+            transform: translateX(-50%);
+            background: transparent;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+
+        @keyframes wingFlap {
+            0% { transform: translateX(-50%) scaleX(1); }
+            100% { transform: translateX(-50%) scaleX(1.2); }
+        }
+
+        @keyframes flyToCenter {
+            0% {
+                left: -200px;
+            }
+            70% {
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+            100% {
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        /* Envelope */
+        .envelope-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .envelope {
+            position: relative;
+            width: 120px;
+            height: 80px;
+            background: #f4e4c1;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 40px solid #e6d3a3;
+            border-bottom-color: #d4af37;
+        }
+
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: -58px;
+            width: 0;
+            height: 0;
+            border-left: 58px solid transparent;
+            border-right: 58px solid transparent;
+            border-bottom: 38px solid #f4e4c1;
+        }
+
+        /* Heart decoration on envelope */
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 18px;
+            background: #ff6b9d;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 12px;
+            height: 20px;
+            position: absolute;
+            left: 10px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            background: #ff6b9d;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Open button */
+        .open-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #ff6b9d, #ffd93d);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            opacity: 0;
+            animation: fadeInButton 1s ease-in-out 5s forwards;
+            transition: transform 0.3s ease;
+        }
+
+        .open-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        @keyframes fadeInButton {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Angels fly away animation */
+        .fly-away {
+            animation: flyAway 3s ease-in-out forwards;
+        }
+
+        @keyframes flyAway {
+            0% {
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 1;
+            }
+            100% {
+                left: 120%;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+            }
+        }
+
+        /* Letter content (hidden initially) */
+        .letter-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 500px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .letter-content.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .letter-title {
+            color: #d4af37;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .letter-message {
+            color: #333;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            color: #666;
+            font-style: italic;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Starry background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Angels carrying envelope -->
+    <div class="angel-container" id="angelContainer">
+        <!-- Angel 1 -->
+        <div class="angel angel1">
+            <div class="angel-halo"></div>
+            <div class="angel-head"></div>
+            <div class="angel-body"></div>
+            <div class="angel-wings"></div>
+        </div>
+        
+        <!-- Angel 2 -->
+        <div class="angel angel2">
+            <div class="angel-halo"></div>
+            <div class="angel-head"></div>
+            <div class="angel-body"></div>
+            <div class="angel-wings"></div>
+        </div>
+    </div>
+
+    <!-- Envelope -->
+    <div class="envelope-container">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="heart"></div>
+        </div>
+        <button class="open-button" id="openButton">Open Me ✨</button>
+    </div>
+
+    <!-- Letter content -->
+    <div class="letter-content" id="letterContent">
+        <div class="letter-top-left">My Love,</div>
+        <div class="letter-body">
+            <h2 class="letter-title">🎉 Happy Birthday! 🎉</h2>
+            <p class="letter-message">
+                On this special day, may all your dreams take flight like angels in the sky.<br>
+                May your heart be filled with joy, your life be blessed with love,<br>
+                and your future be as bright as the stars above.<br>
+                Wishing you many happy returns my baby girl, Looking forward to celebrate this day next year, but together with you.<br><br>
+                <b>I LOVE YOU IN EVERY UNIVERSE!!!</b>
+            </p>
+        </div>
+        <div class="letter-bottom-right">Yours only, Timo....</div>
+    </div>
+
+    <!-- Fireworks and hearts containers -->
+    <div id="fireworksContainer"></div>
+    <div id="heartsContainer"></div>
+
+    <script>
+        // Create twinkling stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Fireworks effect
+        function launchFirework() {
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#ffd93d', '#ff6b9d', '#7cf6ff', '#fff', '#d4af37', '#ffb347'];
+            const x = Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1;
+            const y = Math.random() * window.innerHeight * 0.4 + window.innerHeight * 0.1;
+            const count = 18 + Math.floor(Math.random() * 8);
+            for (let i = 0; i < count; i++) {
+                const angle = (2 * Math.PI * i) / count;
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                container.appendChild(firework);
+                setTimeout(() => {
+                    firework.style.transition = 'all 0.8s cubic-bezier(.4,2,.6,1)';
+                    firework.style.left = (x + Math.cos(angle) * 80) + 'px';
+                    firework.style.top = (y + Math.sin(angle) * 80) + 'px';
+                    firework.style.opacity = 0;
+                }, 10);
+                setTimeout(() => {
+                    firework.remove();
+                }, 1200);
+            }
+        }
+
+        // Raining hearts effect
+        function rainHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'raining-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-30px';
+            heart.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 3500);
+        }
+
+        // Moving stars (shooting stars)
+        function createShootingStar() {
+            const starsContainer = document.getElementById('stars');
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = '3px';
+            star.style.height = '3px';
+            star.style.opacity = 0.7;
+            const startX = Math.random() * 100;
+            const startY = Math.random() * 60 + 10;
+            star.style.left = startX + '%';
+            star.style.top = startY + '%';
+            star.style.background = '#fff';
+            star.style.transition = 'all 1.2s linear';
+            starsContainer.appendChild(star);
+            setTimeout(() => {
+                star.style.left = (startX + 15 + Math.random() * 10) + '%';
+                star.style.top = (startY + 10 + Math.random() * 10) + '%';
+                star.style.opacity = 0;
+            }, 50);
+            setTimeout(() => star.remove(), 1400);
+        }
+
+        // Start celebration effects
+        function startCelebration() {
+            // Fireworks burst every 1.2s for 6s, then slow down
+            let fireworkInterval = setInterval(launchFirework, 1200);
+            setTimeout(() => {
+                clearInterval(fireworkInterval);
+                fireworkInterval = setInterval(launchFirework, 2200);
+                setTimeout(() => clearInterval(fireworkInterval), 6000);
+            }, 6000);
+
+            // Hearts rain for 8s
+            let heartRain = setInterval(rainHearts, 180);
+            setTimeout(() => clearInterval(heartRain), 8000);
+
+            // Shooting stars for 10s
+            let shootingStarInterval = setInterval(createShootingStar, 900);
+            setTimeout(() => clearInterval(shootingStarInterval), 10000);
+        }
+
+        // Handle envelope opening
+        function openEnvelope() {
+            const envelope = document.querySelector('.envelope-container');
+            const letterContent = document.getElementById('letterContent');
+            const openButton = document.getElementById('openButton');
+
+            // Hide envelope and button
+            envelope.style.opacity = '0';
+            envelope.style.transform = 'translate(-50%, -50%) scale(0.5)';
+
+            // Show letter content after a brief delay
+            setTimeout(() => {
+                letterContent.classList.add('show');
+                startCelebration();
+            }, 500);
+        }
+
+        // Make angels fly away after reaching center
+        function makeAngelsFirely() {
+            const angelContainer = document.getElementById('angelContainer');
+            
+            setTimeout(() => {
+                angelContainer.classList.add('fly-away');
+            }, 4000); // Start flying away after 4 seconds
+        }
+
+        // Initialize the application
+        function init() {
+            createStars();
+            makeAngelsFirely();
+            
+            // Add click event to open button
+            const openButton = document.getElementById('openButton');
+            openButton.addEventListener('click', openEnvelope);
+        }
+
+        // Start the magic when page loads
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
